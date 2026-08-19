@@ -82,6 +82,18 @@ Simply open the modules in numeric order. Each notebook is self-contained, so yo
 | **K-Means Clustering** | Clustering / Unsupervised | Grouping unlabeled data into K clusters | Simple, fast, scales well to large datasets |
 | **DBSCAN** | Clustering / Unsupervised | Density-based clustering, detecting outliers/noise | No need to predefine number of clusters, finds arbitrary shapes |
 
+### 🧹 Preprocessing & Feature Engineering Techniques Summary
+
+| Technique | Category | Use Case | Advantages |
+|---|---|---|---|
+| **Exploratory Data Analysis (EDA)** | Data Analysis | Understanding data distribution, missing values, and relationships before modeling | Reveals patterns, guides feature engineering, catches data quality issues early |
+| **Automated EDA (ydata-profiling)** | Data Analysis | Generating a full statistical report of a dataset in seconds | Saves time, gives a complete overview in one command |
+| **Missing Value Imputation (`SimpleImputer`)** | Feature Engineering | Filling missing values (mean, median, mode, constant) | Prevents data loss, keeps the full dataset usable for modeling |
+| **Outlier Handling & Winsorization** | Feature Engineering | Detecting and capping/removing extreme values | Improves model stability, reduces the impact of extreme values |
+| **Encoding (Label / Ordinal / One-Hot)** | Feature Engineering | Converting categorical data into numeric form | Makes categorical features usable by ML algorithms |
+| **Feature Scaling (Standard / MinMax / Robust)** | Feature Engineering | Normalizing feature ranges before training | Speeds up convergence, required for distance-based & gradient-based models |
+| **ColumnTransformer & Pipeline** | Feature Engineering / Workflow | Combining preprocessing + modeling into a single reusable object | Prevents data leakage, makes workflow clean, reusable, and production-ready |
+
 ---
 
 ## 🗂️ Repository Structure
@@ -211,6 +223,42 @@ Use `Run All` from the Jupyter toolbar, or run cells sequentially with `Shift + 
 ---
 
 ## 📝 Quick Notes
+
+### 🔎 Exploratory Data Analysis — EDA *(Modules 01, 02, 15)*
+- **What it does:** Examines a dataset's structure, distributions, missing values, and relationships between features using statistics and visualizations (histograms, boxplots, heatmaps, and automated reports via `ydata-profiling`).
+- **When to use:** Always — as the very first step before any cleaning or modeling.
+- **Advantages:** Uncovers data quality issues, outliers, and correlations early; guides which preprocessing/feature-engineering steps are actually needed.
+- **Limitations:** Purely descriptive — it doesn't fix problems by itself, and heavy datasets can make automated profiling slow.
+
+### 🧩 Handling Missing Values *(Modules 03, 06, 08, 15)*
+- **What it does:** Fills in missing entries using strategies like mean, median, mode, or a constant value (`SimpleImputer`).
+- **When to use:** Whenever a dataset has `NaN`/blank values that would otherwise break model training.
+- **Advantages:** Keeps rows/columns usable instead of dropping data; simple to apply via Scikit-learn.
+- **Limitations:** Can introduce bias if the missingness isn't random; wrong strategy choice can distort the data.
+
+### 📦 Outlier Detection & Handling (incl. Winsorization) *(Module 06)*
+- **What it does:** Identifies extreme values (via IQR, z-score, boxplots) and treats them by capping (Winsorization), transforming, or removing them.
+- **When to use:** When extreme values are skewing statistics or hurting model performance (especially for linear/distance-based models).
+- **Advantages:** Makes models more robust and stable; improves accuracy of statistical summaries.
+- **Limitations:** Aggressive outlier removal can delete genuinely important/rare cases.
+
+### 🏷️ Categorical Encoding (Label, Ordinal, One-Hot) *(Module 07, 08, 15)*
+- **What it does:** Converts categorical/text columns into numeric form so ML algorithms can process them.
+- **When to use:** Any time a feature is categorical — e.g., `Sex`, `Embarked` in the Titanic dataset.
+- **Advantages:** Unlocks the use of categorical data in almost every ML algorithm; simple, well-supported in Scikit-learn.
+- **Limitations:** One-Hot Encoding can massively increase dimensionality with high-cardinality features; Label Encoding can wrongly imply order.
+
+### 📏 Feature Scaling (Standard / MinMax / Robust Scaler) *(Module 08)*
+- **What it does:** Rescales numeric features to a common range or distribution (`StandardScaler`, `MinMaxScaler`, `RobustScaler`).
+- **When to use:** Before training distance-based (KNN, K-Means, SVM) or gradient-based (SGD, Logistic Regression) models.
+- **Advantages:** Speeds up convergence, prevents features with large ranges from dominating the model; `RobustScaler` handles outliers well.
+- **Limitations:** Must be fit only on training data to avoid data leakage; tree-based models generally don't need it.
+
+### 🔗 ColumnTransformer & Pipeline *(Modules 08, 12, 15, 16, 20)*
+- **What it does:** Bundles multiple preprocessing steps (imputing, encoding, scaling) and the final model into a single Scikit-learn object.
+- **When to use:** Any real-world ML project where preprocessing and modeling need to be applied consistently to train and test data.
+- **Advantages:** Prevents data leakage, keeps code clean and reusable, makes deployment/production use much easier.
+- **Limitations:** Slightly more setup effort upfront; debugging intermediate steps takes a bit more care.
 
 ### 📈 Simple / Multiple Linear Regression *(Modules 09–12)*
 - **What it does:** Fits a straight line (or hyperplane) to model the relationship between input features and a continuous target.
